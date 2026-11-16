@@ -1046,7 +1046,7 @@ var TABS_CONFIG = {
   transfer:   { name: '기술이전' },
   award:      { name: '상훈' },
   book:       { name: '저서' },
-  media:      { name: '전시회 및 언론홍보' }
+  media:      { name: '언론홍보' }
 };
 
 var COL = {
@@ -1126,6 +1126,16 @@ function loadSheet(tabKey, sheetName) {
         if (_cut !== -1) break;
       }
       if (_cut !== -1) allData[tabKey].rows = _rows.slice(0, _cut);
+    }
+    /* 언론홍보 탭: 연도 구분 행(사업연도 열이 비어 있는 행) 제거 */
+    if (tabKey === 'media' && allData[tabKey].rows) {
+      allData[tabKey].rows = allData[tabKey].rows.filter(function(row) {
+        var cells = row.c || [];
+        var yearCell = cells[1]; /* COL.media.year = 1 */
+        if (!yearCell) return false;
+        var v = yearCell.v !== null && yearCell.v !== undefined ? yearCell.v : (yearCell.f || '');
+        return String(v).trim() !== '';
+      });
     }
     loadedCount++;
     if (loadedCount === totalTabs) onAllLoaded();
