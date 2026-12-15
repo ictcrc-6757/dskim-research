@@ -1059,9 +1059,9 @@ var COL = {
     confName:16, period:17
   },
   journal: {
-    year:2, sciType:11, journalType:19,
-    title:14, firstAuthor:15, coauthor:16, corrAuthor:17,
-    journalName:18, volume:20, pubDate:21, impact:24, doi:31,
+    year:2, sciType:11, journalType:20,
+    title:15, firstAuthor:16, coauthor:17, corrAuthor:18,
+    journalName:19, volume:21, pubDate:22, impact:25, doi:32,
     bookChapter:5
   },
   patent: {
@@ -1232,7 +1232,7 @@ var SCI_CLS   = { SCIE:'scie', ESCI:'esci', SCOPUS:'scopus', '비SCI':'other' };
 var SCI_COLOR = { SCI:'var(--c-sci)', SCIE:'var(--c-scie)', ESCI:'var(--c-esci)', SCOPUS:'var(--c-scopus)' };
 
 /* ─── Row helpers ────────────────────────────────────────────────────────── */
-var TITLE_COL = { project:4, journal:14, conf:12, patent:15, transfer:10, award:5, book:2, media:3 };
+var TITLE_COL = { project:4, journal:15, conf:12, patent:15, transfer:10, award:5, book:2, media:3 };
 var YEAR_COL  = { project:7, journal:2,  conf:2,  patent:1,  transfer:14, award:1, book:5, media:1 };
 
 function hasData(tabKey, row) {
