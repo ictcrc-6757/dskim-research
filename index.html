@@ -1070,7 +1070,7 @@ var COL = {
   },
   transfer: {
     year:1, contract:10, amount:15, signDate:14,
-    inventor:20, org:28, status:35, method:37, ipRelated:38
+    inventor:20, org:26, status:31, method:33, ipRelated:34
   },
   award: {
     year:1, awardName:5, awardDate:6, country:7,
@@ -1527,7 +1527,7 @@ function rowPatent(row, idx) {
 
 function rowTransfer(row, idx) {
   var c = COL.transfer;
-  var content = hlSearch(getVal(row,27)||getVal(row,c.contract)||'(내용 없음)');
+  var content = hlSearch(getVal(row,c.contract)||'(내용 없음)');
   var rawAmt = getRaw(row,c.amount);
   var amtStr = (rawAmt!=null&&rawAmt!=='') ? '₩'+Math.round(parseFloat(rawAmt)||0).toLocaleString('ko-KR') : '—';
   var trType = String(getVal(row,c.status)||'').trim();
